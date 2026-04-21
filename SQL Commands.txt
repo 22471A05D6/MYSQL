@@ -1,0 +1,90 @@
+create database if not exists jfs3435practice;
+
+
+
+use jfs3435practice;
+
+
+
+create table Employee(
+   id int primary key auto_increment,
+   name varchar(250) not null,
+   age int not null check(age>=25 && age<=40),
+   email varchar(250) unique,
+   gender ENUM('Male','Female','other'),
+   department ENUM('Training','Testing','developer'),
+   skills SET('java','python','c','React'),
+   salary decimaL(10,2) default 0.0,
+   address text not null);
+
+
+
+
+
+
+
+
+
+Insert
+----------------------
+insert into employee values(101,'Anand',26,'rocjymoghali@gmail.com','Male','Training',('python,c'),256678.00,'s/o Surya,Eat street,jammalamadugu');
+
+=============================
+
+insert into employee(name,age,gender,department,skills,address)values('doremon navya',45,'Female','developer',('java'),'D/o Ravi,jammichettu center ,bihar'); 
+
+=====================================
+
+insert into employee(name,age,gender,department,skills,address)
+values
+('Bhavana',29,'Female','Testing',('python'),'D/o venkatrao,repalli center ,Assam'),
+('Babblu',39,'male','Testing',('java'),'D/o Anil,repalli center ,gujarat'),
+('mounica',35,'Female','developer',('c'),'D/o chandra,ulfa street center ,Andaman');
+
+===================================
+
+
+insert into employee(name,age,gender,department,skills,address)values('doremon navya',67,'Female','developer',('java'),'D/o Ravi,jammichettu center ,bihar'); 
+
+ERROR 3819 (HY000): Check constraint 'employee_chk_1' is violated.
+
+
+===============================
+
+insert into employee(age,gender,department,skills,address)values(67,'Female','developer',('java'),'D/o Ravi,jammichettu center ,bihar'); 
+
+ERROR 1364 (HY000): Field 'name' doesn't have a default value
+
+==================================
+
+
+Update
+
+-----------------------------
+
+update employee set salary=45000.00;
+
+
+==================================
+
+update employee set salary=60000.00 where department ="Developer";
+
+========================================
+
+update employee set salary=90000.00 where id=102;
+update employee set salary=60000.00 where id=101;
+update employee set salary=86000.00 where id=103;
+
+
+
+Delete
+--------------------------
+
+delete from employee where id=101;
+
+delete from employee where department='Sales';
+
+delete from employee;
+
+
+

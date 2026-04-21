@@ -1,0 +1,50 @@
+Add a column at the end of the table.
+Answer :   alter table employee add column name varchar(250);
+
+Add multiple column at the end of the table.
+Answer : alter table employee add column age int,add column salary decimal(8,2);
+
+Add a column at specific position of the table.
+Answer : alter table employee add column email varchar(250) after name;
+
+Add a column at first position of the table.
+Answer: alter table employee add column id int first;
+
+Change position of a column in the table.
+Answer :  alter table employee modify column xyz int after salary;
+
+Rename column name in the table. 
+Answer : alter table employee rename column xyz to exp;
+
+Add primary key.
+Answer : alter table employee add primary key(id);
+
+Modify constraints of the columns.
+Answer: alter table employee modify column name varchar(250) not null,
+        alter table employee modify column email varchar(250) unique,
+        alter table employee modify column age int not null;
+        
+
+
+Set default values.
+Answer: alter table employee modify column salary decimal(8,2) not null default 0.0;
+
+Drop default values.
+ alter table employee modify column salary decimal(8,2) not null;
+
+
+Rename table:
+rename table employee to employees;
+
+
+Drop table:
+Drop table employees;
+
+
+
+
+
+
+
+
+ 
